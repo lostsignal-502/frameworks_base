@@ -713,6 +713,25 @@
             </intent-filter>
         </activity-alias>
 
+        <activity android:name=".screenshot.ScreenshotExpiryActivity"
+                  android:exported="false"
+                  android:directBootAware="false"
+                  android:theme="@style/Theme.SystemUI.Dialog.Alert" />
+
+        <activity android:name=".screenshot.TemporaryScreenshotsActivity"
+                  android:exported="true"
+                  android:permission="android.permission.STATUS_BAR"
+                  android:directBootAware="false"
+                  android:theme="@style/Theme.SystemUI.Dialog.Alert" />
+
+        <receiver android:name=".screenshot.ScreenshotExpiryReceiver"
+                  android:exported="false"
+                  android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Callback for deleting screenshot notification -->
         <receiver android:name=".screenshot.DeleteScreenshotReceiver"
             android:exported="false" />

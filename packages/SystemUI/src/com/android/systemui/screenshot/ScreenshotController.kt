@@ -240,7 +240,9 @@ internal constructor(
         saveScreenshotInBackground(screenshot, requestId, finisher) { result ->
             if (result.uri != null) {
                 val savedScreenshot =
-                    ScreenshotSavedResult(result.uri, screenshot.userHandle, result.timestamp)
+                    ScreenshotSavedResult(
+                        result.uri, screenshot.userHandle, result.timestamp, result.fileName,
+                    )
                 actionsController.setCompletedScreenshot(requestId, savedScreenshot)
             }
         }
@@ -697,7 +699,9 @@ internal constructor(
             if (result.uri != null) {
                 Toast.makeText(context, R.string.screenshot_save_to_storage_label, Toast.LENGTH_SHORT).show()
                 onResult.accept(
-                    ScreenshotSavedResult(result.uri, screenshot.userHandle, result.timestamp)
+                    ScreenshotSavedResult(
+                        result.uri, screenshot.userHandle, result.timestamp, result.fileName,
+                    )
                 )
             } else {
                 onResult.accept(null)

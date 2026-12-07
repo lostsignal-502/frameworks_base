@@ -4626,4 +4626,19 @@
     <string name="now_playing_play">Play</string>
     <string name="now_playing_show_volume">Show volume</string>
     <string name="now_playing_hide_volume">Hide volume</string>
+    <!-- Temporary screenshot actions and scheduled cleanup. -->
+    <string name="screenshot_expiry_title">Screenshot timer</string>
+    <string name="screenshot_expiry_delete_later">Delete later</string>
+    <string name="screenshot_expiry_share_later">Share &amp; delete later</string>
+    <string name="screenshot_expiry_delay_title">Delete screenshot after</string>
+    <string name="screenshot_expiry_10_minutes">10 minutes</string>
+    <string name="screenshot_expiry_one_hour">1 hour</string>
+    <string name="screenshot_expiry_one_day">1 day</string>
+    <string name="screenshot_expiry_scheduled">Screenshot deletion scheduled</string>
+    <string name="screenshot_expiry_error">Couldn’t update the screenshot timer</string>
+    <string name="screenshot_expiry_list_title">Temporary screenshots</string>
+    <string name="screenshot_expiry_empty">No screenshots scheduled for deletion.</string>
+    <string name="screenshot_expiry_entry">Captured %1$s\nDeletes after %2$s</string>
+    <string name="screenshot_expiry_keep_message">Cancel scheduled deletion for this screenshot?</string>
+    <string name="screenshot_expiry_keep">Keep</string>
 </resources>

@@ -8376,6 +8376,9 @@ public final class Settings {
          */
         public static final String SCREENSHOT_CLIPBOARD_ONLY = "screenshot_clipboard_only";
 
+        /** @hide Whether the screenshot overlay offers a deletion timer. */
+        public static final String SCREENSHOT_AUTO_DELETE = "screenshot_auto_delete";
+
         /**
          * @hide
          */

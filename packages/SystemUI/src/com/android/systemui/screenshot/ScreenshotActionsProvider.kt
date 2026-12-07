@@ -17,7 +17,9 @@
 package com.android.systemui.screenshot
 
 import android.app.assist.AssistContent
+import android.content.ContentProvider
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import android.util.Log
@@ -83,6 +85,7 @@ constructor(
     @Assisted val actionsCallback: ScreenshotActionsController.ActionsCallback,
 ) : ScreenshotActionsProvider {
     private var addedScrollChip = false
+    private var addedExpiryChip = false
     private var onScrollClick: Runnable? = null
     private var pendingAction: (suspend (ScreenshotSavedResult) -> Unit)? = null
     private var result: ScreenshotSavedResult? = null
@@ -227,6 +230,35 @@ constructor(
     }
 
     override fun setCompletedScreenshot(result: ScreenshotSavedResult) {
+        val uri = ContentProvider.getUriWithoutUserId(result.uri)
+        if (!addedExpiryChip && result.fileName != null && ScreenshotExpiry.supports(uri) &&
+            Settings.System.getIntForUser(
+                context.contentResolver, Settings.System.SCREENSHOT_AUTO_DELETE, 0,
+                result.user.identifier,
+            ) != 0
+        ) {
+            addedExpiryChip = true
+            actionsCallback.provideActionButton(
+                ActionButtonAppearance(
+                    AppCompatResources.getDrawable(context, R.drawable.ic_screenshot_delete),
+                    context.getString(R.string.screenshot_expiry_title),
+                    context.getString(R.string.screenshot_expiry_title),
+                ),
+                showDuringEntrance = false,
+            ) {
+                onDeferrableActionTapped { saved ->
+                    val savedUri = ContentProvider.getUriWithoutUserId(saved.uri)
+                    if (saved.fileName != null && ScreenshotExpiry.supports(savedUri)) {
+                        val intent = Intent(context, ScreenshotExpiryActivity::class.java)
+                            .setData(savedUri)
+                            .putExtra(ScreenshotExpiry.CAPTURE_TIME, saved.imageTime)
+                            .putExtra(ScreenshotExpiry.FILE_NAME, saved.fileName)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        actionExecutor.launchAndDismiss(intent, saved.user)
+                    }
+                }
+            }
+        }
         if (this.result != null) {
             debugLog(LogConfig.DEBUG_ACTIONS) { "Replacing completed screenshot result" }
         }
