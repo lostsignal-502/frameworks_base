@@ -25,7 +25,12 @@ import java.util.Date
  * Represents a saved screenshot, with the uri and user it was saved to as well as the time it was
  * saved.
  */
-data class ScreenshotSavedResult(val uri: Uri, val user: UserHandle, val imageTime: Long) {
+data class ScreenshotSavedResult(
+    val uri: Uri,
+    val user: UserHandle,
+    val imageTime: Long,
+    val fileName: String? = null,
+) {
     val subject: String
 
     init {

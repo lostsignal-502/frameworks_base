@@ -64,6 +64,11 @@ constructor(
         }
     }
 
+    fun launchAndDismiss(intent: Intent, user: UserHandle) {
+        intentExecutor.launchIntentAsync(intent, user, false, null, null)
+        viewProxy.requestDismissal(null)
+    }
+
     fun sendPendingIntent(pendingIntent: PendingIntent) {
         try {
             val options = BroadcastOptions.makeBasic()
